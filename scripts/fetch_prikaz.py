@@ -1,43 +1,32 @@
-# president.az-da yeni sərəncamları yoxlayır; iyul 2027 prikazı tapılsa posts.json-a əlavə edir.
-import json, re, time, html, datetime, urllib.request, urllib.error
+# president.az RSS-ni oxuyur; iyul 2027 prikazı çıxanda posts.json-a əlavə edir.
+import json, re, html, urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 
-BASE = "https://president.az/az/articles/view/"
+RSS = "https://president.az/az/rss"
 MUST = ["ehtiyata buraxılması", "2027-ci il iyulun"]   # başlıqda olmalıdır
-MAX_GAP = 15                                            # ardıcıl boş ID sayı, sonra dayan
 
-def get(i):
-    req = urllib.request.Request(BASE + str(i), headers={"User-Agent": "Mozilla/5.0"})
-    try:
-        return urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
-    except urllib.error.HTTPError as e:
-        if e.code in (404, 410): return None
-        raise
+def clean(s): return re.sub(r"\s+", " ", html.unescape(s or "")).strip()
 
-def meta(page, prop):
-    m = re.search(r'<meta[^>]+(?:property|name)=["\']%s["\'][^>]+content=["\']([^"\']*)' % prop, page, re.I)
-    return html.unescape(m.group(1)).strip() if m else ""
+def find_orders(xml_text):
+    out = []
+    for it in ET.fromstring(xml_text).iter("item"):
+        title = clean(it.findtext("title"))
+        if all(k.lower() in title.lower() for k in MUST):
+            try: date = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
+            except Exception: date = ""
+            out.append({"date": date, "title": title,
+                        "text": clean(it.findtext("description")),
+                        "link": clean(it.findtext("link"))})
+    return out
 
-state = json.load(open("state.json"))
-posts = json.load(open("posts.json"))
-last, gap, i = state["last_id"], 0, state["last_id"] + 1
-seen = {p["link"] for p in posts}
-
-while gap < MAX_GAP:
-    page = get(i)
-    title = meta(page, "og:title") if page else ""
-    if not title:
-        gap += 1
-    else:
-        gap, last = 0, i
-        low = title.lower()
-        link = BASE + str(i)
-        if all(k.lower() in low for k in MUST) and link not in seen:
-            date = (meta(page, "article:published_time") or datetime.date.today().isoformat())[:10]
-            posts.append({"date": date, "title": title, "text": meta(page, "og:description")[:300], "link": link})
-            print("TAPILDI:", title)
-    i += 1
-    time.sleep(0.4)
-
-state["last_id"] = last
-json.dump(state, open("state.json", "w"))
-json.dump(posts, open("posts.json", "w"), ensure_ascii=False, indent=1)
+if __name__ == "__main__":
+    req = urllib.request.Request(RSS, headers={"User-Agent": "Mozilla/5.0"})
+    xml_text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+    posts = json.load(open("posts.json", encoding="utf-8"))
+    seen = {p["link"] for p in posts}
+    for p in find_orders(xml_text):
+        if p["link"] not in seen:
+            posts.append(p); print("TAPILDI:", p["title"])
+    json.dump(posts, open("posts.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("RSS oxundu, postlar:", len(posts))
