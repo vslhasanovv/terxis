@@ -5,67 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tərxisə qalan vaxt</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#e5e1d8;--ink:#161614;--mute:#77746b;--line:#c9c4b8;--card:#0d1f14;--digit:#2be37a;--btn:#111;--btnt:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13140f;--ink:#ecebe4;--mute:#97958a;--line:#2d2e27;--card:#0a1a10;--digit:#2be37a;--btn:#ecebe4;--btnt:#111}}
-:root[data-theme="dark"]{--bg:#13140f;--ink:#ecebe4;--mute:#97958a;--line:#2d2e27;--card:#0a1a10;--digit:#2be37a;--btn:#ecebe4;--btnt:#111}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#1c2216;--panel:#232b1b;--card:#10140b;--sand:#d8cc9b;--ink:#ece7d2;--mute:#a2a082;--line:rgba(216,204,155,.18);--olive:#8f9a4a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
-main{max-width:640px;margin:0 auto;padding:40px 20px 60px;text-align:center}
-.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1{font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 28px}
-.row{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
-.grp{margin:0 8px 26px}
-.grp .digits{display:flex;gap:6px;justify-content:center}
-.d{position:relative;width:clamp(44px,12vw,62px);height:clamp(64px,17vw,88px);background:var(--card);border-radius:10px;color:var(--digit);
-font:700 clamp(40px,11vw,62px)/clamp(64px,17vw,88px) system-ui,sans-serif;box-shadow:0 4px 12px #0003;overflow:hidden}
-.d::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#000a}
-.d.tick{animation:flip .35s ease}
-@keyframes flip{0%{transform:rotateX(-70deg);opacity:.4}100%{transform:none;opacity:1}}
-.lbl{margin-top:10px;font:600 13px system-ui,sans-serif;letter-spacing:.3em;color:var(--mute)}
-.live{font:15px system-ui,sans-serif;color:var(--mute);margin:6px 0 26px}
-.live i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px;animation:p 1.6s infinite}
-@keyframes p{50%{opacity:.35}}
-button.share{width:100%;padding:20px;border:0;border-radius:16px;background:var(--btn);color:var(--btnt);font:700 18px system-ui,sans-serif;cursor:pointer}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:0 20px 70px;text-align:center}
+.camo{height:14px;margin:0 -20px 26px;background-size:256px;image-rendering:pixelated;background-color:#2b3419}
+#logo{display:block;height:56px;margin:0 auto 14px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0}
+.eyebrow i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:8px;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+h1{font-size:clamp(24px,7vw,32px);margin:14px 0 24px;font-weight:700;letter-spacing:.05em;color:var(--sand)}
+.digs{display:flex;justify-content:center;gap:6px}
+.sm{--h:clamp(62px,17vw,86px);--w:clamp(42px,12vw,60px)}
+.xl{--h:clamp(120px,34vw,176px);--w:clamp(82px,24vw,124px);gap:8px}
+.fl{position:relative;width:var(--w);height:var(--h);perspective:520px;font-weight:700;font-variant-numeric:tabular-nums;font-size:calc(var(--h)*.72);line-height:var(--h);border-radius:9px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.fl>div{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--card);color:var(--sand);backface-visibility:hidden}
+.fl .u,.fl .fu{top:0;border-radius:9px 9px 0 0;transform-origin:50% 100%}
+.fl .l,.fl .fd{bottom:0;border-radius:0 0 9px 9px;transform-origin:50% 0;background:#0c0f08}
+.fl span{position:absolute;left:0;width:100%;height:var(--h);text-align:center}
+.u span,.fu span{top:0}.l span,.fd span{bottom:0}
+.fu,.fd{z-index:3}.fd{transform:rotateX(90deg)}
+.fl::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#050703;z-index:5}
+.go .fu{animation:ft .25s ease-in forwards}
+.go .fd{animation:fb .25s .25s ease-out forwards}
+@keyframes ft{to{transform:rotateX(-90deg)}}
+@keyframes fb{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.lab{font-size:12px;font-weight:600;letter-spacing:.24em;color:var(--mute);margin:10px 0 24px}
+.hms{display:flex;justify-content:space-between;gap:8px}
+.hms .lab{margin:10px 0 0;font-size:11px}
+.doneBox{display:none;padding:26px 0 10px}
+.dt{font-size:clamp(64px,22vw,116px);font-weight:800;letter-spacing:.04em;color:var(--sand);line-height:1}
+.ds{font-size:20px;margin-top:10px}
+.da{color:var(--mute);margin-top:6px}
+body.done .live{display:none}
+body.done .doneBox{display:block}
+.panel{margin-top:30px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left}
+.ph{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.ph b{font-size:34px;color:var(--sand)}
+.ph span{color:var(--mute);font-size:14px}
+.bar{height:10px;border-radius:6px;background:#10140b;overflow:hidden}
+#pf{height:100%;width:0;background:var(--olive);border-radius:6px}
+.pl{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--mute)}
+.pl b{color:var(--ink);font-size:16px}
+button.share{width:100%;margin-top:18px;padding:16px;border:0;border-radius:10px;background:var(--sand);color:#1c2216;font:700 16px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
 button.share:active{transform:scale(.98)}
-.prog{margin-top:26px;text-align:left}.ph{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:10px}.ph b{font-size:20px}#mo button{border:1px solid var(--line);background:none;color:var(--mute);padding:4px 10px;font:600 12px system-ui,sans-serif;cursor:pointer}#mo button:first-child{border-radius:8px 0 0 8px}#mo button:last-child{border-radius:0 8px 8px 0;border-left:0}#mo button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}#pf{height:100%;width:0;background:#22c55e;border-radius:8px;transition:width 1s linear}
-section{text-align:left;border-top:1px solid var(--line);margin-top:44px;padding-top:26px}
-h2{font:700 13px system-ui,sans-serif;letter-spacing:.25em;color:var(--mute);margin:0 0 18px;text-transform:uppercase}
-.empty{font-size:19px;margin:0}
-article{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
-article time{font:13px system-ui,sans-serif;color:var(--mute)}
-article h3{margin:4px 0 8px;font-size:22px}
-article p{margin:0 0 10px}
-article a{color:inherit;font:600 14px system-ui,sans-serif}
-details{margin-top:36px;text-align:left;border-top:1px solid var(--line);padding-top:22px}
-summary{cursor:pointer;color:var(--mute);font-size:18px}
-details p{font-size:19px}
+section{margin-top:42px;text-align:left}
+h2{font-size:12px;letter-spacing:.26em;color:var(--mute);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.empty{margin:0;padding:16px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+article{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--olive);border-radius:10px;margin-bottom:12px}
+article time{font-size:12px;letter-spacing:.1em;color:var(--olive)}
+article h3{margin:4px 0 8px;font-size:18px;line-height:1.35}
+article p{margin:0 0 10px;color:var(--mute);font-size:15px}
+article a{color:var(--sand);font-weight:600;font-size:14px}
+details{margin-top:32px;text-align:left;color:var(--mute)}
+summary{cursor:pointer}
+details p{font-size:15px}
+.credit{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);letter-spacing:.04em}
+.credit b{color:var(--sand);font-weight:600}
 #ov{position:fixed;inset:0;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;z-index:9}
 #ov.on{display:flex}
-#ov img{max-height:70vh;max-width:90vw;border-radius:12px}
-#ov p{color:#fff;font:14px system-ui,sans-serif;margin:0;text-align:center}
-#ov button{padding:12px 22px;border-radius:12px;border:0;font:600 15px system-ui,sans-serif;cursor:pointer}
+#ov img{max-height:70vh;max-width:90vw;border-radius:10px}
+#ov p{color:#fff;font-size:14px;margin:0;text-align:center}
+#ov button{padding:12px 22px;border-radius:8px;border:0;font:600 15px system-ui,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-<h1>Tərxisə qalıb</h1>
-<div class="row" id="r1"></div>
-<div class="row" id="r2"></div>
-<div class="live sans"><i></i>1 iyul 2027 · Bakı vaxtı</div>
-<button class="share" id="sh">⤴ Statusda paylaş</button>
-<div class="prog sans"><div class="ph"><span>Xidmətin <b id="pp">0%</b> keçib</span><span id="mo"><button data-m="12">12 ay</button><button data-m="18">18 ay</button></span></div><div class="bar"><div id="pf"></div></div></div>
+<div class="camo" id="strip"></div>
+<img id="logo" src="logo.png" alt="" onerror="this.remove()">
+<p class="eyebrow"><i></i>Canlı sayğac · 1 iyul 2027 · Bakı vaxtı</p>
+<h1 id="ttl">TƏRXİSƏ QALIB</h1>
+
+<div class="live">
+<div class="digs xl" id="d_g"></div>
+<div class="lab">GÜN</div>
+<div class="hms">
+<div><div class="digs sm" id="d_h"></div><div class="lab">SAAT</div></div>
+<div><div class="digs sm" id="d_m"></div><div class="lab">DƏQİQƏ</div></div>
+<div><div class="digs sm" id="d_s"></div><div class="lab">SANİYƏ</div></div>
+</div>
+</div>
+<div class="doneBox"><div class="dt">TƏRXİS</div><div class="ds">Xidmət başa çatdı</div><div class="da" id="da"></div></div>
+
+<div class="panel">
+<div class="ph"><b id="pp">0%</b><span>xidmət keçib</span></div>
+<div class="bar"><div id="pf"></div></div>
+<div class="pl"><span>Gedən <b id="gd">0</b> gün</span><span>Qalan <b id="qd">0</b> gün</span></div>
+<button class="share" id="sh">Statusda paylaş</button>
+</div>
 
 <section>
-<h2>Prikaz lenti</h2>
+<h2>PRİKAZ LENTİ</h2>
 <div id="feed"></div>
 </section>
 
 <details>
-<summary>Bu tarix nədir? ↑</summary>
+<summary>Bu tarix nədir?</summary>
 <p>Sayğac 1 iyul 2027, saat 00:00-a (Bakı vaxtı) qədər hər saniyə azalır. Bu, tərxis tarixidir. İyul prikazı dərc olunanda bu lentdə — vaxtı, mətni və sərəncam linki ilə — görünəcək.</p>
 </details>
+<footer class="credit"><b>Vusal Hasanov</b> · 2026–2027</footer>
 </main>
 
 <div id="ov">
@@ -75,94 +116,148 @@ details p{font-size:19px}
 </div>
 
 <script>
-// ===== PRİKAZ POSTLARI: iyul prikazı çıxanda bura əlavə et =====
-let POSTS = [
-  // { date:"2027-07-01", title:"İyul prikazı çıxdı", text:"Qısa mətn...", link:"https://..." }
-];
-// ================================================================
-const TARGET = new Date("2027-07-01T00:00:00+04:00").getTime();
-const pad=(n,l=2)=>String(n).padStart(l,"0");
-function parts(){
-  let s=Math.max(0,Math.floor((TARGET-Date.now())/1000));
-  return {g:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60,done:s===0};
-}
-function build(host,items){
-  items.forEach(([k,l,n])=>{
-    const g=document.createElement("div");g.className="grp";
-    g.innerHTML='<div class="digits" id="d_'+k+'">'+'<div class="d"></div>'.repeat(n)+'</div><div class="lbl">'+l+'</div>';
-    host.appendChild(g);
+let POSTS = [];
+const TARGET=new Date("2027-07-01T00:00:00+04:00").getTime();
+const START=new Date("2026-07-01T00:00:00+04:00").getTime(); // xidmətin başlama tarixi (18 ay üçün 2026-01-01)
+const DAY=864e5,pad=(n,l=2)=>String(n).padStart(l,"0"),$=i=>document.getElementById(i);
+const fp=v=>v.toFixed(1).replace(".",",")+"%";
+const FORCE=location.hash==="#bitdi";            // önizləmə: saytın ünvanının sonuna #bitdi əlavə et
+const now=()=>FORCE?TARGET+3*DAY+36e5:Date.now();
+const F="system-ui,-apple-system,'Segoe UI',Arial,sans-serif";
+
+// Yuxarıdakı kamuflyaj zolağı (yalnız bəzək)
+function camo(){
+  const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");
+  let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+  x.fillStyle="#2b3419";x.fillRect(0,0,512,512);
+  [["#4a5424",90],["#8d7f55",55],["#5b4632",45],["#161a0e",40]].forEach(([col,n])=>{
+    x.fillStyle=col;
+    for(let k=0;k<n;k++){const px=(R()*32|0)*16,py=(R()*32|0)*16;
+      for(let j=0;j<3;j++){const w=(2+R()*4|0)*16,h=(1+R()*2|0)*16,ox=((R()*5|0)-2)*16,oy=((R()*3|0)-1)*16;
+        for(const dx of[-512,0])for(const dy of[-512,0])x.fillRect(px+ox+dx,py+oy+dy,w,h);}}
   });
+  return c;
 }
-build(r1,[["g","GÜN",3]]);
-build(r2,[["h","SAAT",2],["m","DƏQ",2],["s","SAN",2]]);
-const prev={};
+const CAMO=camo();
+$("strip").style.backgroundImage="url("+CAMO.toDataURL()+")";
+const LOGO=new Image();LOGO.onload=()=>{LOGO.ok=1};LOGO.src="logo.png";
+
+// Çevrilən rəqəmlər
+const FL={};
+function mk(key,n){
+  FL[key]=[];
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");e.className="fl";
+    e.innerHTML='<div class="u"><span></span></div><div class="l"><span></span></div><div class="fu"><span></span></div><div class="fd"><span></span></div>';
+    $("d_"+key).appendChild(e);FL[key].push(e);
+  }
+}
+mk("g",3);mk("h",2);mk("m",2);mk("s",2);
+function sd(e,v){
+  const o=e.dataset.v;if(o===v)return;e.dataset.v=v;
+  const [u,l,fu,fd]=e.querySelectorAll("span");
+  if(o===undefined){[u,l,fu,fd].forEach(s=>s.textContent=v);return;}
+  u.textContent=v;l.textContent=o;fu.textContent=o;fd.textContent=v;
+  e.classList.remove("go");void e.offsetWidth;e.classList.add("go");
+  clearTimeout(e._t);e._t=setTimeout(()=>{l.textContent=v;},520);
+}
+function st(){
+  const n=now(),left=Math.max(0,TARGET-n),s=Math.floor(left/1000);
+  const total=Math.round((TARGET-START)/DAY),g=Math.floor(s/86400);
+  const v=Math.min(100,Math.max(0,(n-START)/(TARGET-START)*100));
+  const done=n>=TARGET;
+  return {g,h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60,total,gd:done?total:Math.max(0,total-g),v,done,after:done?Math.floor((n-TARGET)/DAY):0};
+}
+
+// Tərxis günü konfeti
+function confetti(){
+  const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8";
+  document.body.appendChild(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext("2d");
+  const cols=["#d8cc9b","#8f9a4a","#00b5e2","#ef3340","#509e2f","#ffffff"];
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,w:6+Math.random()*6,h:10+Math.random()*8,v:2+Math.random()*3,r:Math.random()*6,s:(Math.random()-.5)*.2,col:cols[Math.random()*6|0]}));
+  let t=0;
+  (function f(){
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.y+=p.v;p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(++t<420)requestAnimationFrame(f);else c.remove();
+  })();
+}
+let wasDone=false;
 function render(){
-  const p=parts();
-  [["g",3],["h",2],["m",2],["s",2]].forEach(([k,n])=>{
-    const str=pad(p[k],n);
-    [...document.getElementById("d_"+k).children].forEach((el,i)=>{
-      if(el.textContent!==str[i]){el.textContent=str[i];el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");}
-    });
-  });
-  if(p.done)document.querySelector("h1").textContent="Tərxis günü gəldi! 🎉";
+  const p=st();
+  [["g",pad(p.g,3)],["h",pad(p.h)],["m",pad(p.m)],["s",pad(p.s)]].forEach(([k,str])=>FL[k].forEach((e,i)=>sd(e,str[i])));
+  $("pf").style.width=p.v+"%";$("pp").textContent=fp(p.v);$("gd").textContent=p.gd;$("qd").textContent=p.g;
+  if(p.done){
+    document.body.classList.add("done");
+    $("ttl").textContent="TƏBRİK EDİRİK!";
+    $("da").textContent=p.after===0?"Bu gün tərxis günüdür · 1 iyul 2027":"Tərxisdən "+p.after+" gün keçib";
+    $("sh").textContent="Tərxis statusunu paylaş";
+    if(!wasDone){wasDone=true;confetti();}
+  }
 }
 render();setInterval(render,1000);
-// Xidmət faizi: 12 ay = 1 iyul 2026-dan, 18 ay = 1 yanvar 2026-dan
-const STARTS={12:new Date("2026-07-01T00:00:00+04:00").getTime(),18:new Date("2026-01-01T00:00:00+04:00").getTime()};
-let months=12;try{months=+localStorage.getItem("mo")||12}catch(e){}
-function pct(){return Math.min(100,Math.max(0,(Date.now()-STARTS[months])/(TARGET-STARTS[months])*100))}
-function prog(){const v=pct();document.getElementById("pf").style.width=v+"%";document.getElementById("pp").textContent=v.toFixed(1).replace(".",",")+"%";
- document.querySelectorAll("#mo button").forEach(b=>b.classList.toggle("on",+b.dataset.m===months));}
-document.querySelectorAll("#mo button").forEach(b=>b.onclick=()=>{months=+b.dataset.m;try{localStorage.setItem("mo",months)}catch(e){}prog()});
-prog();setInterval(prog,1000);
 
-// Lent
+// Prikaz lenti
 const mon=["yan","fev","mart","apr","may","iyun","iyul","avq","sen","okt","noy","dek"];
-const feed=document.getElementById("feed");function drawFeed(){feed.innerHTML="";
+const feed=$("feed");
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-if(!POSTS.length){feed.innerHTML='<p class="empty">İyul prikazı çıxanda burada görünəcək. Dərc vaxtı, qısa mətn və sərəncam linki bu lentə düşəcək.</p>';}
-else POSTS.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>{
-  const d=new Date(x.date);
-  feed.insertAdjacentHTML("beforeend",'<article><time>'+d.getDate()+' '+mon[d.getMonth()]+' '+d.getFullYear()+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener">Sərəncama bax →</a>':'')+'</article>');
-});}
+function drawFeed(){
+  feed.innerHTML="";
+  if(!POSTS.length){feed.innerHTML='<p class="empty">İyul prikazı çıxanda burada görünəcək. Dərc vaxtı, qısa mətn və sərəncam linki bu lentə düşəcək.</p>';return;}
+  POSTS.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>{
+    const d=new Date(x.date);
+    feed.insertAdjacentHTML("beforeend",'<article><time>'+d.getDate()+' '+mon[d.getMonth()]+' '+d.getFullYear()+'</time><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+(x.link?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener">Sərəncama bax →</a>':'')+'</article>');
+  });
+}
 drawFeed();
 fetch("posts.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(j=>{if(Array.isArray(j)&&j.length){POSTS=j;drawFeed();}}).catch(()=>{});
 
-// Story şəkli (1080x1920)
+// Story şəkli
 function story(){
-  const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
-  x.fillStyle="#13140f";x.fillRect(0,0,1080,1920);
-  x.textAlign="center";x.fillStyle="#97958a";x.font="600 40px system-ui,sans-serif";
-  x.fillText("T Ə R X İ S Ə   Q A L I B",540,420);
-  const p=parts();
-  function box(cx,y,t,w,h){x.fillStyle="#0a1a10";x.beginPath();x.roundRect(cx,y,w,h,22);x.fill();
-    x.fillStyle="#2be37a";x.font="700 130px system-ui,sans-serif";x.textBaseline="middle";x.fillText(t,cx+w/2,y+h/2+8);
-    x.fillStyle="#000a";x.fillRect(cx,y+h/2-2,w,4);x.textBaseline="alphabetic"}
-  const dd=pad(p.g,3);for(let i=0;i<3;i++)box(250+i*210,520,dd[i],190,250);
-  x.fillStyle="#97958a";x.font="600 38px system-ui,sans-serif";x.fillText("G Ü N",540,830);
-  const rows=[[pad(p.h),"S A A T"],[pad(p.m),"D Ə Q"],[pad(p.s),"S A N"]];
-  rows.forEach((r,j)=>{const cx=110+j*310;
-    for(let i=0;i<2;i++)box(cx+i*140,930,r[0][i],130,190);
-    x.fillStyle="#97958a";x.font="600 32px system-ui,sans-serif";x.fillText(r[1],cx+135,1190);});
-  x.fillStyle="#ecebe4";x.font="500 44px system-ui,sans-serif";x.fillText("1 iyul 2027 · Bakı vaxtı",540,1400);
-  const v=pct();x.fillStyle="#2d2e27";x.beginPath();x.roundRect(140,1480,800,28,14);x.fill();x.fillStyle="#2be37a";x.beginPath();x.roundRect(140,1480,Math.max(28,8*v),28,14);x.fill();x.fillStyle="#ecebe4";x.font="600 42px system-ui,sans-serif";x.fillText("Xidmətin "+v.toFixed(1).replace(".",",")+"% keçib",540,1570);
-  x.fillStyle="#97958a";x.font="36px system-ui,sans-serif";x.fillText("Sən də saymağa başla 👇",540,1700);
-  x.fillText(location.host||"",540,1760);
+  const p=st(),c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+  x.fillStyle="#1c2216";x.fillRect(0,0,1080,1920);
+  x.save();x.beginPath();x.rect(0,0,1080,28);x.clip();x.scale(2,2);x.fillStyle=x.createPattern(CAMO,"repeat");x.fillRect(0,0,540,14);x.restore();
+  x.textAlign="center";
+  if(LOGO.ok){const h=130,w=h*LOGO.width/LOGO.height;x.drawImage(LOGO,540-w/2,90,w,h);}
+  function card(cx,y,w,h,ch,fs){
+    x.fillStyle="#10140b";x.beginPath();x.roundRect(cx,y,w,h,18);x.fill();
+    x.fillStyle="#d8cc9b";x.font="700 "+fs+"px "+F;x.textBaseline="middle";x.fillText(ch,cx+w/2,y+h/2+fs*.04);x.textBaseline="alphabetic";
+    x.fillStyle="#050703";x.fillRect(cx,y+h/2-2,w,4);
+  }
+  function bar(){const n=40,on=Math.round(p.v/100*n);for(let i=0;i<n;i++){x.fillStyle=i<on?"#8f9a4a":"#2b3419";x.fillRect(102+i*22,1330,18,44);}}
+  if(p.done){
+    x.fillStyle="#d8cc9b";x.font="800 250px "+F;x.fillText("TƏRXİS",540,820);
+    x.fillStyle="#ece7d2";x.font="600 70px "+F;x.fillText("Xidmət başa çatdı",540,950);
+    bar();
+    x.fillStyle="#a2a082";x.font="500 46px "+F;x.fillText(p.total+" gün xidmət · 1 iyul 2027",540,1470);
+  }else{
+    x.fillStyle="#a2a082";x.font="600 44px "+F;x.fillText("T Ə R X İ S Ə   Q A L I B",540,330);
+    const dd=pad(p.g,3);for(let i=0;i<3;i++)card(165+i*250,420,230,340,dd[i],270);
+    x.fillStyle="#a2a082";x.font="600 40px "+F;x.fillText("G Ü N",540,830);
+    [[pad(p.h),"SAAT"],[pad(p.m),"DƏQİQƏ"],[pad(p.s),"SANİYƏ"]].forEach(([v,l],j)=>{
+      const gx=75+j*330;card(gx,920,125,180,v[0],130);card(gx+135,920,125,180,v[1],130);
+      x.fillStyle="#a2a082";x.font="600 30px "+F;x.fillText(l,gx+130,1150);});
+    bar();
+    x.fillStyle="#d8cc9b";x.font="800 110px "+F;x.fillText(fp(p.v),540,1520);
+    x.fillStyle="#a2a082";x.font="500 42px "+F;x.fillText("xidmət keçib · Gedən "+p.gd+" gün · Qalan "+p.g+" gün",540,1600);
+    x.fillText("1 iyul 2027 · Bakı vaxtı",540,1680);
+  }
+  x.fillStyle="#a2a082";x.font="500 38px "+F;x.fillText(location.host||"",540,1800);
+  x.font="500 32px "+F;x.fillText("Vusal Hasanov · 2026–2027",540,1860);
   return c;
 }
-document.getElementById("sh").onclick=async()=>{
-  const c=story();
-  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+$("sh").onclick=async()=>{
+  const c=story(),blob=await new Promise(r=>c.toBlob(r,"image/png"));
   const file=new File([blob],"terxis-story.png",{type:"image/png"});
+  const d=st().done;
   try{
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:"Tərxisə qalıb",text:"Tərxisə "+parts().g+" gün qalıb!"});return;
+      await navigator.share({files:[file],title:d?"Tərxis!":"Tərxisə qalıb",text:d?"Tərxis oldum!":"Tərxisə "+st().g+" gün qalıb!"});return;
     }
   }catch(e){if(e&&e.name==="AbortError")return;}
-  document.getElementById("pic").src=c.toDataURL("image/png");
-  document.getElementById("ov").classList.add("on");
+  $("pic").src=c.toDataURL("image/png");$("ov").classList.add("on");
 };
-document.getElementById("cl").onclick=()=>document.getElementById("ov").classList.remove("on");
+$("cl").onclick=()=>$("ov").classList.remove("on");
 </script>
 </body>
 </html>
