@@ -118,7 +118,7 @@ details p{font-size:15px}
 </div>
 
 <script>
-let POSTS = [];
+let POSTS = location.hash==="#numune"?[{date:"2027-06-05",title:"Azərbaycan Respublikası vətəndaşlarının 2027-ci il iyulun 1-dən 30-dək müddətli həqiqi hərbi xidmətə çağırılması və ehtiyata buraxılması haqqında Sərəncam",text:"Bu, nümunə görünüşdür. Real prikaz çıxanda burada onun qısa mətni olacaq.",link:"https://president.az"}]:[];
 const TARGET=new Date("2027-07-01T00:00:00+04:00").getTime();
 const START=new Date("2026-07-01T00:00:00+04:00").getTime(); // xidmətin başlama tarixi (18 ay üçün 2026-01-01)
 const DAY=864e5,pad=(n,l=2)=>String(n).padStart(l,"0"),$=i=>document.getElementById(i);
@@ -190,15 +190,36 @@ function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext
 ["pointerdown","touchstart","keydown"].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
 function tone(f,t0,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.05);}
 function pop(t0,v){const n=Math.floor(AC.sampleRate*.28),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(AC.destination);s.start(t0);}
+let OUT=null;
+// Konfeti partlayıcısı: qısa "pop" + düşən konfetinin ışıltısı
+function popper(t0,v){
+  const sr=AC.sampleRate,n=Math.floor(sr*.5),b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);
+  for(let i=0;i<n;i++){const e=i/sr;d[i]=(Math.random()*2-1)*(Math.exp(-e*70)+Math.exp(-e*8)*.18);}
+  const s=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=b;lp.type="lowpass";lp.frequency.value=3800;g.gain.value=v;
+  s.connect(lp);lp.connect(g);g.connect(OUT);s.start(t0);
+}
+// Alqış: yuxarı fırlanan çox sayıda qısa çəlpə, sonra azalır
+function applause(t0,dur,v){
+  const sr=AC.sampleRate,n=Math.floor(sr*dur),b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);
+  for(let k=0;k<dur*220;k++){
+    const pos=Math.random()*dur,env=Math.min(1,pos/.6)*Math.pow(1-pos/dur,.9);
+    if(Math.random()>env)continue;
+    const i0=Math.floor(pos*sr),len=Math.floor(sr*(.012+Math.random()*.03)),amp=.35+Math.random()*.65;
+    for(let j=0;j<len&&i0+j<n;j++)d[i0+j]+=(Math.random()*2-1)*amp*Math.exp(-5*j/len);
+  }
+  const s=AC.createBufferSource(),hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=b;hp.type="highpass";hp.frequency.value=700;lp.type="lowpass";lp.frequency.value=6000;g.gain.value=v;
+  s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(OUT);s.start(t0);
+}
 function fanfare(){
   if(!AC)return;
   (AC.state==="running"?Promise.resolve():AC.resume()).then(()=>{
     if(AC.state!=="running")return;
-    const t=AC.currentTime+.05,N=[523.25,659.25,783.99,1046.5];
-    pop(t,.6);
-    N.forEach((f,i)=>tone(f,t+.15+i*.12,.4,"triangle",.28));
-    N.forEach(f=>tone(f,t+.7,1.1,"square",.07));
-    pop(t+.7,.5);pop(t+1.1,.4);pop(t+1.45,.35);
+    if(!OUT){const c=AC.createDynamicsCompressor(),m=AC.createGain();m.gain.value=.8;c.connect(m);m.connect(AC.destination);OUT=c;}
+    const t=AC.currentTime+.05;
+    popper(t,.7);popper(t+.28,.55);popper(t+.55,.6);
+    applause(t+.35,4.2,.4);
   }).catch(()=>{});
 }
 function burst(){
