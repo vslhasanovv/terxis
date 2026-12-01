@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tərxisə qalan vaxt</title>
+<link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310140b'/%3E%3Crect y='31' width='64' height='2' fill='%23050703'/%3E%3Ctext x='32' y='47' font-size='40' font-weight='700' text-anchor='middle' fill='%23d8cc9b' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#1c2216;--panel:#232b1b;--card:#10140b;--sand:#d8cc9b;--ink:#ece7d2;--mute:#a2a082;--line:rgba(216,204,155,.18);--olive:#8f9a4a}
@@ -39,6 +40,7 @@ h1{font-size:clamp(24px,7vw,32px);margin:14px 0 24px;font-weight:700;letter-spac
 .dt{font-size:clamp(64px,22vw,116px);font-weight:800;letter-spacing:.04em;color:var(--sand);line-height:1}
 .ds{font-size:20px;margin-top:10px}
 .da{color:var(--mute);margin-top:6px}
+button.share.cel{margin-top:22px;background:transparent;color:var(--sand);border:2px solid var(--sand)}
 body.done .live{display:none}
 body.done .doneBox{display:block}
 .panel{margin-top:30px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left}
@@ -88,7 +90,7 @@ details p{font-size:15px}
 <div><div class="digs sm" id="d_s"></div><div class="lab">SANİYƏ</div></div>
 </div>
 </div>
-<div class="doneBox"><div class="dt">TƏRXİS</div><div class="ds">Xidmət başa çatdı</div><div class="da" id="da"></div></div>
+<div class="doneBox"><div class="dt">TƏRXİS</div><div class="ds">Xidmət başa çatdı</div><div class="da" id="da"></div><button class="share cel" id="cel">🎉 Qeyd et</button></div>
 
 <div class="panel">
 <div class="ph"><b id="pp">0%</b><span>xidmət keçib</span></div>
@@ -182,9 +184,54 @@ function confetti(){
     if(++t<420)requestAnimationFrame(f);else c.remove();
   })();
 }
+// Səs və partlayış (səs yalnız səhifəyə toxunandan sonra çalınır)
+let AC=null;
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){}}
+["pointerdown","touchstart","keydown"].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+function tone(f,t0,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.05);}
+function pop(t0,v){const n=Math.floor(AC.sampleRate*.28),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(AC.destination);s.start(t0);}
+function fanfare(){
+  if(!AC)return;
+  (AC.state==="running"?Promise.resolve():AC.resume()).then(()=>{
+    if(AC.state!=="running")return;
+    const t=AC.currentTime+.05,N=[523.25,659.25,783.99,1046.5];
+    pop(t,.6);
+    N.forEach((f,i)=>tone(f,t+.15+i*.12,.4,"triangle",.28));
+    N.forEach(f=>tone(f,t+.7,1.1,"square",.07));
+    pop(t+.7,.5);pop(t+1.1,.4);pop(t+1.45,.35);
+  }).catch(()=>{});
+}
+function burst(){
+  const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8";
+  document.body.appendChild(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext("2d");
+  const cols=["#d8cc9b","#8f9a4a","#00b5e2","#ef3340","#509e2f","#ffffff"],P=[];
+  function boom(bx,by){for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*9;P.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,w:6+Math.random()*6,h:10+Math.random()*8,r:Math.random()*6,s:(Math.random()-.5)*.3,col:cols[Math.random()*6|0]});}}
+  boom(c.width*.5,c.height*.45);setTimeout(()=>boom(c.width*.2,c.height*.55),350);setTimeout(()=>boom(c.width*.8,c.height*.55),700);
+  let t=0;
+  (function f(){
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.vy+=.18;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(++t<360)requestAnimationFrame(f);else c.remove();
+  })();
+}
+$("cel").onclick=()=>{unlock();burst();fanfare();};
+
+// Tab ikonu və başlığ: qalan gün sayı
+let favKey="";
+function fav(p){
+  const k=p.done?"d":p.g;if(k===favKey)return;favKey=k;
+  document.title=p.done?"Tərxis! 🎉":"Tərxisə "+p.g+" gün qalıb";
+  const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
+  x.fillStyle="#10140b";x.beginPath();x.roundRect(0,0,64,64,12);x.fill();
+  x.fillStyle="#d8cc9b";x.textAlign="center";x.textBaseline="middle";
+  if(p.done){x.font="700 42px Arial";x.fillText("✓",32,34);}
+  else{const t=String(p.g);x.font="700 "+(t.length>2?30:40)+"px Arial";x.fillText(t,32,35);}
+  x.fillStyle="#050703";x.fillRect(0,31,64,2);
+  document.getElementById("fav").href=c.toDataURL("image/png");
+}
 let wasDone=false;
 function render(){
-  const p=st();
+  const p=st();fav(p);
   [["g",pad(p.g,3)],["h",pad(p.h)],["m",pad(p.m)],["s",pad(p.s)]].forEach(([k,str])=>FL[k].forEach((e,i)=>sd(e,str[i])));
   $("pf").style.width=p.v+"%";$("pp").textContent=fp(p.v);$("gd").textContent=p.gd;$("qd").textContent=p.g;
   if(p.done){
@@ -192,7 +239,7 @@ function render(){
     $("ttl").textContent="TƏBRİK EDİRİK!";
     $("da").textContent=p.after===0?"Bu gün tərxis günüdür · 1 iyul 2027":"Tərxisdən "+p.after+" gün keçib";
     $("sh").textContent="Tərxis statusunu paylaş";
-    if(!wasDone){wasDone=true;confetti();}
+    if(!wasDone){wasDone=true;confetti();if(AC&&AC.state==="running"){burst();fanfare();}}
   }
 }
 render();setInterval(render,1000);
