@@ -45,7 +45,7 @@ body.done .live{display:none}
 body.done .doneBox{display:block}
 .panel{margin-top:30px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left}
 .ph{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.ph b{font-size:34px;color:var(--sand)}
+.ph b{font-size:34px;color:var(--sand);font-variant-numeric:tabular-nums}
 .ph span{color:var(--mute);font-size:14px}
 .bar{height:10px;border-radius:6px;background:#10140b;overflow:hidden}
 #pf{height:100%;width:0;background:var(--olive);border-radius:6px}
@@ -53,6 +53,42 @@ body.done .doneBox{display:block}
 .pl b{color:var(--ink);font-size:16px}
 button.share{width:100%;margin-top:18px;padding:16px;border:0;border-radius:10px;background:var(--sand);color:#1c2216;font:700 16px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
 button.share:active{transform:scale(.98)}
+details.calbox{margin-top:42px}
+details.calbox>summary{display:flex;align-items:center;gap:12px;list-style:none;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+details.calbox>summary::-webkit-details-marker{display:none}
+details.calbox>summary::before{content:"▸";font-size:14px;letter-spacing:0;color:var(--sand)}
+details.calbox[open]>summary::before{content:"▾"}
+details.calbox>summary::after{content:"";flex:1;height:1px;background:var(--line)}
+.ms{margin-top:22px;text-align:center}
+.mt{font-size:clamp(24px,7vw,32px);font-weight:800;color:var(--sand);line-height:1.2}
+.mq{color:var(--mute);font-size:14px;margin-top:4px}
+button.share.msb{margin-top:14px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{padding:14px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:left}
+.sc b{display:block;font-size:22px;color:var(--sand);font-variant-numeric:tabular-nums;line-height:1.3}
+.sc span{font-size:12px;color:var(--mute)}
+body.done .ms,body.done .stats{display:none}
+.cm{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
+.cg{display:flex;flex-wrap:wrap;gap:4px}
+button.cd{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:600 11px system-ui,sans-serif;cursor:pointer}
+button.cd.past{background:#10140b;color:#5d6149;text-decoration:line-through;border-color:transparent}
+button.cd.hol{background:rgba(239,51,64,.2);border-color:#ef3340;color:var(--ink)}
+button.cd.hol.past{background:rgba(239,51,64,.1);border-color:rgba(239,51,64,.35);color:#7a5352}
+button.cd.hol.m{border-style:dotted}
+button.cd.hol.e{border-style:dashed}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin:12px 0 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #ef3340;background:rgba(239,51,64,.2);vertical-align:-2px;margin-right:5px}
+.leg i.m{border-style:dotted}.leg i.e{border-style:dashed}
+.legn{font-size:12px;color:var(--mute);margin:6px 0 0}
+.calinfo .holn{color:#ff8a8f;margin:0 0 4px}
+button.cd.today{background:var(--sand);color:#1c2216;border-color:var(--sand);font-weight:800}
+button.cd.has{box-shadow:inset 0 -3px 0 var(--olive)}
+button.cd.sel{outline:2px solid var(--sand);outline-offset:1px}
+.calinfo{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.calinfo b{display:block;color:var(--sand)}
+.calinfo span{display:block;color:var(--mute);font-size:14px;margin:2px 0 10px}
+.calinfo textarea{width:100%;background:#10140b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:15px system-ui,sans-serif;resize:vertical}
+.calinfo button{margin-top:10px;padding:10px 18px;border:0;border-radius:8px;background:var(--sand);color:#1c2216;font:700 14px system-ui,sans-serif;cursor:pointer}
 section{margin-top:42px;text-align:left}
 h2{font-size:12px;letter-spacing:.26em;color:var(--mute);margin:0 0 14px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -92,12 +128,27 @@ details p{font-size:15px}
 </div>
 <div class="doneBox"><div class="dt">TƏRXİS</div><div class="ds">Xidmət başa çatdı</div><div class="da" id="da"></div><button class="share cel" id="cel">🎉 Qeyd et</button></div>
 
+<div class="ms" id="ms"><div class="mt" id="mt"></div><div class="mq" id="mq"></div><button class="share cel msb" id="msb" hidden>Mərhələni paylaş</button></div>
+
 <div class="panel">
 <div class="ph"><b id="pp">0%</b><span>xidmət keçib</span></div>
 <div class="bar"><div id="pf"></div></div>
 <div class="pl"><span>Gedən <b id="gd">0</b> gün</span><span>Qalan <b id="qd">0</b> gün</span></div>
 <button class="share" id="sh">Statusda paylaş</button>
 </div>
+
+<section class="stats">
+<h2>MARAQLI RƏQƏMLƏR</h2>
+<div class="sg" id="sg"></div>
+</section>
+
+<details class="calbox">
+<summary>GÜNLƏR TƏQVİMİ</summary>
+<div class="leg"><span><i></i>bayram / qeyri-iş günü</span><span><i class="m"></i>köçürülmüş istirahət</span><span><i class="e"></i>gözlənilən tarix</span></div>
+<div class="legn">Ramazan və Qurban bayramlarının 2027 tarixini Nazirlər Kabineti dekabrın sonunadək elan edir. Hələlik hesablanmış (9–10 mart, 16–17 may) göstərilib.</div>
+<div id="cal"></div>
+<div class="calinfo" id="calInfo" hidden><b id="ciT"></b><span class="holn" id="ciH"></span><span id="ciQ"></span><textarea id="ciN" rows="2" placeholder="Bu gün üçün qeyd..."></textarea><button id="ciS">Saxla</button></div>
+</details>
 
 <section>
 <h2>PRİKAZ LENTİ</h2>
@@ -122,9 +173,10 @@ let POSTS = location.hash==="#numune"?[{date:"2027-06-05",title:"Azərbaycan Res
 const TARGET=new Date("2027-07-01T00:00:00+04:00").getTime();
 const START=new Date("2026-07-01T00:00:00+04:00").getTime(); // xidmətin başlama tarixi (18 ay üçün 2026-01-01)
 const DAY=864e5,pad=(n,l=2)=>String(n).padStart(l,"0"),$=i=>document.getElementById(i);
-const fp=v=>v.toFixed(1).replace(".",",")+"%";
+const fp=v=>v>=100?"100,0%":v.toFixed(1).replace(".",",")+"%";
 const FORCE=location.hash==="#bitdi";            // önizləmə: saytın ünvanının sonuna #bitdi əlavə et
-const now=()=>FORCE?TARGET+3*DAY+36e5:Date.now();
+const SIM=(location.hash.match(/^#gun(\d+)$/)||[])[1];            // test: #gun100 = 100 gün qalıb
+const now=()=>FORCE?TARGET+3*DAY+36e5:SIM?TARGET-SIM*DAY-432e5:Date.now();
 const F="system-ui,-apple-system,'Segoe UI',Arial,sans-serif";
 
 // Yuxarıdakı kamuflyaj zolağı (yalnız bəzək)
@@ -250,9 +302,112 @@ function fav(p){
   x.fillStyle="#050703";x.fillRect(0,31,64,2);
   document.getElementById("fav").href=c.toDataURL("image/png");
 }
+// Günlər təqvimi (qeydlər yalnız bu cihazın brauzerində saxlanılır)
+const HOL={};
+(function(){
+  const add=(a,b,name,t)=>{let d=new Date(a+"T00:00:00Z");const e=new Date(b+"T00:00:00Z");while(d<=e){HOL[d.toISOString().slice(0,10)]=[name,t];d=new Date(d.getTime()+DAY);}};
+  // f = əmək məcəlləsi ilə sabit bayram, m = həftəsonuna düşdüyünə görə köçürülmüş gün, e = Kabinet qərarı gözlənilən tarix
+  add("2026-11-08","2026-11-08","Zəfər Günü","f");
+  add("2026-11-09","2026-11-09","Dövlət Bayrağı Günü","f");
+  add("2026-12-31","2026-12-31","Dünya Azərbaycanlılarının Həmrəyliyi Günü","f");
+  add("2027-01-01","2027-01-02","Yeni il bayramı","f");
+  add("2027-01-04","2027-01-04","Köçürülmüş istirahət günü (2 yanvar şənbəyə düşür)","m");
+  add("2027-01-20","2027-01-20","Ümumxalq Hüzn Günü","f");
+  add("2027-03-08","2027-03-08","Qadınlar Günü","f");
+  add("2027-03-09","2027-03-10","Ramazan bayramı (gözlənilən tarix)","e");
+  add("2027-03-20","2027-03-24","Novruz bayramı","f");
+  add("2027-03-25","2027-03-26","Köçürülmüş istirahət günü (Novruz həftəsonuna düşür)","m");
+  add("2027-05-09","2027-05-09","Faşizm üzərində Qələbə Günü","f");
+  add("2027-05-10","2027-05-10","Köçürülmüş istirahət günü (9 may bazara düşür)","m");
+  add("2027-05-16","2027-05-17","Qurban bayramı (gözlənilən tarix)","e");
+  add("2027-05-18","2027-05-18","Köçürülmüş istirahət günü (gözlənilən)","e");
+  add("2027-05-28","2027-05-28","Müstəqillik Günü","f");
+  add("2027-06-15","2027-06-15","Milli Qurtuluş Günü","f");
+  add("2027-06-26","2027-06-26","Silahlı Qüvvələr Günü","f");
+  add("2027-06-28","2027-06-28","Köçürülmüş istirahət günü (26 iyun şənbəyə düşür)","m");
+})();
+const MA=["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
+let notes={};try{notes=JSON.parse(localStorage.getItem("notes")||"{}")}catch(e){}
+let calIdx=-9,calSel=-1;
+function dayInfo(k){const d=new Date(START+k*DAY+4*36e5);return{d:d.getUTCDate(),m:d.getUTCMonth(),y:d.getUTCFullYear(),key:d.toISOString().slice(0,10)};}
+function buildCal(){
+  const total=Math.round((TARGET-START)/DAY),idx=Math.floor((now()-START)/DAY),host=$("cal");host.innerHTML="";
+  let grp=null,last="";
+  for(let k=0;k<total;k++){
+    const I=dayInfo(k),ym=I.y+"-"+I.m;
+    if(ym!==last){last=ym;const h=document.createElement("div");h.className="cm";h.textContent=MA[I.m]+" "+I.y;host.appendChild(h);grp=document.createElement("div");grp.className="cg";host.appendChild(grp);}
+    const c=document.createElement("button");c.type="button";c.textContent=I.d;
+    c.className="cd"+(k<idx?" past":k===idx?" today":"")+(notes[I.key]?" has":"")+(k===calSel?" sel":"")+(HOL[I.key]?" hol"+(HOL[I.key][1]==="m"?" m":HOL[I.key][1]==="e"?" e":""):"");
+    if(HOL[I.key])c.title=HOL[I.key][0];
+    c.onclick=()=>selDay(k);grp.appendChild(c);
+  }
+}
+function selDay(k){
+  calSel=k;const I=dayInfo(k),total=Math.round((TARGET-START)/DAY);
+  $("calInfo").hidden=false;
+  $("ciT").textContent=I.d+" "+MA[I.m].toLowerCase()+" "+I.y+" · Gün "+(k+1)+"/"+total;
+  $("ciQ").textContent="O gün tərxisə "+(total-k)+" gün qalırdı";
+  $("ciH").textContent=HOL[I.key]?HOL[I.key][0]:"";$("ciN").value=notes[I.key]||"";buildCal();
+}
+$("ciS").onclick=()=>{
+  if(calSel<0)return;const I=dayInfo(calSel),v=$("ciN").value.trim();
+  if(v)notes[I.key]=v;else delete notes[I.key];
+  try{localStorage.setItem("notes",JSON.stringify(notes))}catch(e){}
+  buildCal();
+};
+function calTick(){const i=Math.floor((now()-START)/DAY);if(i!==calIdx){calIdx=i;buildCal();}}
+// Mərhələ günləri
+const MS=[200,150,100,75,50,30,20,10,7,5,3,2,1];
+const sp=t=>t.split("").join(" ");
+let curMs=null;
+function msTick(p){
+  if(p.done)return;
+  let m=null;
+  if(MS.includes(p.g))m={t:"MƏRHƏLƏ",big:p.g+" gün qalıb!",share:"Tərxisə "+p.g+" gün qalıb!",k:"d"+p.g};
+  else if(p.v>=50&&p.v<50+100/p.total)m={t:"YARISI KEÇDİ",big:"Xidmətin yarısı keçdi!",share:"Xidmətin yarısı keçdi!",k:"half"};
+  curMs=m;
+  const nx=MS.find(x=>x<p.g);
+  $("mt").textContent=m?m.big:"";
+  $("mq").textContent=m?"Bu gün xüsusi mərhələ günüdür":(nx?"Növbəti mərhələ: "+nx+" gün qalanda · "+(p.g-nx)+" gün sonra":"");
+  $("msb").hidden=!m;
+  $("ms").style.display=(m||nx)?"":"none";
+  if(m){try{if(!localStorage.getItem("ms_"+m.k)){localStorage.setItem("ms_"+m.k,"1");confetti();}}catch(e){}}
+}
+$("msb").onclick=async()=>{
+  const m=curMs;if(!m)return;
+  const c=story(sp(m.t)),blob=await new Promise(r=>c.toBlob(r,"image/png")),file=new File([blob],"terxis-merhele.png",{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Tərxis",text:m.share});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  $("pic").src=c.toDataURL("image/png");$("ov").classList.add("on");
+};
+
+// Maraqlı rəqəmlər
+const SG=[["mo","qalan vaxt (təqvimlə)"],["wk","qalan həftə"],["sat","qalan şənbə"],["sun","qalan bazar"],["hl","qalan bayram günü (köçürmələrlə)"],["nh","növbəti bayram"]];
+SG.forEach(([k,l])=>{const d=document.createElement("div");d.className="sc";d.innerHTML='<b id="st_'+k+'">–</b><span>'+l+'</span>';$("sg").appendChild(d);});
+const nf=n=>String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+function statsTick(p){
+  if(p.done)return;
+  const left=Math.max(0,TARGET-now()),sec=Math.floor(left/1000);
+  const b=new Date(now()+4*36e5),T=new Date(TARGET+4*36e5);
+  let mo=(T.getUTCFullYear()-b.getUTCFullYear())*12+(T.getUTCMonth()-b.getUTCMonth()),dd=T.getUTCDate()-b.getUTCDate();
+  if(dd<0){mo--;dd+=new Date(Date.UTC(T.getUTCFullYear(),T.getUTCMonth(),0)).getUTCDate();}
+  let sat=0,sun=0;const total=Math.round((TARGET-START)/DAY),idx=Math.max(0,Math.floor((now()-START)/DAY));
+  let hl=0,nh=null;
+  for(let k=idx;k<total;k++){const w=new Date(START+k*DAY+4*36e5).getUTCDay();if(w===6)sat++;else if(w===0)sun++;
+    const I=dayInfo(k),h=HOL[I.key];if(h){hl++;if(!nh)nh={k:k,n:h[0],d:I.d+" "+MA[I.m].toLowerCase()};}}
+  const set=(k,v)=>{$("st_"+k).textContent=v};
+  set("mo",mo+" ay "+dd+" gün");set("wk",(left/DAY/7).toFixed(1).replace(".",","));set("sat",sat);set("sun",sun);
+  set("hl",hl);if(nh){set("nh",nh.k===idx?"bu gün":(nh.k-idx)+" gün sonra");document.querySelector("#st_nh+span").textContent="növbəti bayram: "+nh.n+" ("+nh.d+")";}else{set("nh","–");}
+}
+
+// Təqvimi açanda bu günə sürüşmə
+document.querySelector("details.calbox").addEventListener("toggle",function(){
+  if(!this.open)return;
+  setTimeout(()=>{const t=document.querySelector("button.cd.today")||[...document.querySelectorAll("button.cd")].pop();if(t)t.scrollIntoView({block:"center"});},60);
+});
+
 let wasDone=false;
 function render(){
-  const p=st();fav(p);
+  const p=st();fav(p);calTick();msTick(p);statsTick(p);
   [["g",pad(p.g,3)],["h",pad(p.h)],["m",pad(p.m)],["s",pad(p.s)]].forEach(([k,str])=>FL[k].forEach((e,i)=>sd(e,str[i])));
   $("pf").style.width=p.v+"%";$("pp").textContent=fp(p.v);$("gd").textContent=p.gd;$("qd").textContent=p.g;
   if(p.done){
@@ -281,7 +436,7 @@ drawFeed();
 fetch("posts.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(j=>{if(Array.isArray(j)&&j.length){POSTS=j;drawFeed();}}).catch(()=>{});
 
 // Story şəkli
-function story(){
+function story(title){
   const p=st(),c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
   x.fillStyle="#1c2216";x.fillRect(0,0,1080,1920);
   x.save();x.beginPath();x.rect(0,0,1080,28);x.clip();x.scale(2,2);x.fillStyle=x.createPattern(CAMO,"repeat");x.fillRect(0,0,540,14);x.restore();
@@ -305,7 +460,7 @@ function story(){
     x.fillText(p.after===0?"Bu gün tərxis günüdür":"Tərxisdən "+p.after+" gün keçib",540,1660);
     x.fillText("1 iyul 2027 · Bakı vaxtı",540,1720);
   }else{
-    x.fillStyle="#a2a082";x.font="600 44px "+F;x.fillText("T Ə R X İ S Ə   Q A L I B",540,330);
+    x.fillStyle="#a2a082";x.font="600 44px "+F;x.fillText(title||"T Ə R X İ S Ə   Q A L I B",540,330);
     const dd=pad(p.g,3);for(let i=0;i<3;i++)card(165+i*250,420,230,340,dd[i],270);
     x.fillStyle="#a2a082";x.font="600 40px "+F;x.fillText("G Ü N",540,830);
     [[pad(p.h),"SAAT"],[pad(p.m),"DƏQİQƏ"],[pad(p.s),"SANİYƏ"]].forEach(([v,l],j)=>{
