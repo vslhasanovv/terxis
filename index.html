@@ -76,6 +76,22 @@ button.cd.hol{background:rgba(239,51,64,.2);border-color:#ef3340;color:var(--ink
 button.cd.hol.past{background:rgba(239,51,64,.1);border-color:rgba(239,51,64,.35);color:#7a5352}
 button.cd.hol.m{border-style:dotted}
 button.cd.hol.e{border-style:dashed}
+.notify{position:relative;margin-bottom:16px;padding:14px 16px 16px 24px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.notify::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(135deg,var(--olive) 0 6px,transparent 6px 12px)}
+.notify[hidden],.nbtn[hidden]{display:none}
+.nhead{display:flex;align-items:center;gap:9px;color:var(--olive);margin-bottom:8px}
+.ntag{font:700 11px system-ui,sans-serif;letter-spacing:.28em}
+.ndot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#ef3340;animation:p 1.4s infinite}
+.notify b{display:block;color:var(--sand);font-size:17px;letter-spacing:.02em}
+.notify span{display:block;color:var(--mute);font-size:14px;margin:2px 0 12px}
+.nbtn{display:inline-block;padding:11px 18px;border-radius:4px;background:var(--sand);color:#1c2216;font:700 13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.nbtn:active{transform:scale(.97)}
+.notify.b{background:var(--sand);border-color:var(--sand);color:#1c2216;padding:16px;border-radius:12px}
+.notify.b::before{display:none}
+.notify.b .nhead,.notify.b .ntag,.notify.b span{color:#4a5424}
+.notify.b b{color:#1c2216;font-size:18px}
+.notify.b .ndot{background:#c0392b}
+.notify.b .nbtn{display:block;text-align:center;background:#1c2216;color:var(--sand)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin:12px 0 0}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #ef3340;background:rgba(239,51,64,.2);vertical-align:-2px;margin-right:5px}
 .leg i.m{border-style:dotted}.leg i.e{border-style:dashed}
@@ -152,6 +168,12 @@ details p{font-size:15px}
 
 <section>
 <h2>PRİKAZ LENTİ</h2>
+<div class="notify" id="notify" hidden>
+<div class="nhead"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><div class="ntag">PRİKAZ SİQNALI</div><i class="ndot"></i></div>
+<b>Prikaz çıxanda xəbər al</b>
+<span>Sərəncam dərc olunan kimi kanala avtomatik bildiriş düşəcək. Nömrə yazmaq lazım deyil.</span>
+<a class="nbtn" id="nTg" target="_blank" rel="noopener" hidden>Kanala qoşul ›</a>
+</div>
 <div id="feed"></div>
 </section>
 
@@ -170,6 +192,7 @@ details p{font-size:15px}
 
 <script>
 let POSTS = location.hash==="#numune"?[{date:"2027-06-05",title:"Azərbaycan Respublikası vətəndaşlarının 2027-ci il iyulun 1-dən 30-dək müddətli həqiqi hərbi xidmətə çağırılması və ehtiyata buraxılması haqqında Sərəncam",text:"Bu, nümunə görünüşdür. Real prikaz çıxanda burada onun qısa mətni olacaq.",link:"https://president.az"}]:[];
+const TG_LINK="https://t.me/terxis_prikaz";   // Telegram kanalının linki, məsələn "https://t.me/terxis_prikaz" (boşdursa düymə görünmür)
 const TARGET=new Date("2027-07-01T00:00:00+04:00").getTime();
 const START=new Date("2026-07-01T00:00:00+04:00").getTime(); // xidmətin başlama tarixi (18 ay üçün 2026-01-01)
 const DAY=864e5,pad=(n,l=2)=>String(n).padStart(l,"0"),$=i=>document.getElementById(i);
@@ -405,6 +428,7 @@ document.querySelector("details.calbox").addEventListener("toggle",function(){
   setTimeout(()=>{const t=document.querySelector("button.cd.today")||[...document.querySelectorAll("button.cd")].pop();if(t)t.scrollIntoView({block:"center"});},60);
 });
 
+{const L=TG_LINK||(location.hash==="#xeber"?"https://t.me/":"");if(L){$("nTg").href=L;$("nTg").hidden=false;$("notify").hidden=false;if(location.hash==="#xeber2")$("notify").classList.add("b");}}
 let wasDone=false;
 function render(){
   const p=st();fav(p);calTick();msTick(p);statsTick(p);
