@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "Telegram test mesajı göndər"
-        type: boolean
-        default: false
+        description: "Telegram test mesajı (yox / prikaz / merhele)"
+        type: choice
+        options: ["yox", "prikaz", "merhele"]
+        default: "yox"
 permissions:
   contents: write
 jobs:
